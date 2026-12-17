@@ -1,0 +1,276 @@
+@import "tailwindcss";
+
+:root {
+  --cream: #f7efdc;
+  --cream2: #fffaf0;
+  --paper: #fffdf7;
+  --green: #123f33;
+  --green2: #0c2e25;
+  --green-soft: #dce8dc;
+  --red: #b63a2e;
+  --red-dark: #973025;
+  --ink: #22271f;
+  --muted: rgba(34, 39, 31, 0.72);
+  --faint: rgba(34, 39, 31, 0.56);
+  --line: rgba(18, 63, 51, 0.22);
+  --gold: #d9a441;
+  --shadow: 0 18px 40px rgba(18, 63, 51, 0.16), 0 3px 10px rgba(18, 63, 51, 0.1);
+  --radius: 18px;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: "Libre Franklin", system-ui, -apple-system, sans-serif;
+    font-size: 16.5px;
+    line-height: 1.55;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    background-image: radial-gradient(rgba(18, 63, 51, 0.1) 1px, transparent 1px);
+    background-size: 22px 22px;
+    z-index: 0;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: "Alfa Slab One", Georgia, serif;
+    font-weight: 400;
+    line-height: 1.08;
+    color: var(--green2);
+    margin: 0;
+    letter-spacing: 0.01em;
+  }
+
+  h1 {
+    font-size: clamp(2.35rem, 7.2vw, 4.6rem);
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 4.6vw, 2.7rem);
+  }
+
+  h3 {
+    font-size: 1.22rem;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+.font-slab {
+  font-family: "Alfa Slab One", Georgia, serif;
+}
+
+.wrap {
+  width: min(1160px, 100% - 40px);
+  margin-inline: auto;
+}
+
+.section-pad {
+  padding: 64px 0;
+}
+
+.lede {
+  color: var(--muted);
+  font-size: 1.08rem;
+  max-width: 62ch;
+  margin-top: 14px;
+}
+
+.striped-rule {
+  height: 6px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--red) 0 26px,
+    var(--cream) 26px 34px,
+    var(--green) 34px 60px,
+    var(--cream) 60px 68px
+  );
+  border-block: 1px solid var(--line);
+}
+
+.brand-badge {
+  flex: none;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--cream);
+  display: grid;
+  place-items: center;
+  font-family: "Alfa Slab One", Georgia, serif;
+  font-size: 1.3rem;
+  line-height: 1;
+  border: 3px double var(--cream);
+  outline: 2px solid var(--green);
+  position: relative;
+}
+
+.brand-badge::after {
+  content: "★";
+  position: absolute;
+  bottom: -7px;
+  right: -5px;
+  color: var(--red);
+  font-size: 0.85rem;
+  background: var(--cream);
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border-radius: 999px;
+  border: 2px solid var(--green);
+  padding: 12px 22px;
+  min-height: 48px;
+  font-weight: 800;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.btn-red {
+  background: var(--red);
+  border-color: var(--red-dark);
+  color: #fff;
+  box-shadow: 0 4px 0 var(--red-dark);
+}
+
+.btn-red:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--red-dark);
+}
+
+.btn-green {
+  background: var(--green);
+  color: var(--cream);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--green2);
+}
+
+.btn-ghost:hover {
+  background: var(--green-soft);
+}
+
+.dial-card {
+  background: var(--paper);
+  border: 2px solid var(--green);
+  border-radius: 26px;
+  box-shadow: var(--shadow);
+  padding: 26px 24px 22px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.dial-card::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1.5px dashed rgba(182, 58, 46, 0.45);
+  border-radius: 20px;
+  pointer-events: none;
+}
+
+.service-card {
+  background: var(--paper);
+  border: 2px solid var(--green);
+  border-radius: var(--radius);
+  padding: 26px 24px;
+  box-shadow: 0 5px 0 rgba(18, 63, 51, 0.85);
+  display: flex;
+  flex-direction: column;
+}
+
+.service-card li {
+  padding: 5px 0 5px 24px;
+  position: relative;
+}
+
+.service-card li::before {
+  content: "★";
+  position: absolute;
+  left: 2px;
+  color: var(--gold);
+  font-size: 0.8rem;
+  top: 7px;
+}
+
+.faq-summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  padding: 19px 4px;
+  font-weight: 800;
+  color: var(--green2);
+  min-height: 56px;
+}
+
+.faq-summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-summary::after {
+  content: "+";
+  font-family: "Alfa Slab One", Georgia, serif;
+  color: var(--red);
+  font-size: 1.4rem;
+  flex: none;
+}
+
+details[open] .faq-summary::after {
+  content: "–";
+}
+
+@media (max-width: 900px) {
+  .section-pad {
+    padding: 48px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}

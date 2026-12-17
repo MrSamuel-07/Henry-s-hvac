@@ -1,0 +1,8 @@
+{
+  "name": "Henry's Heating & Air Conditioning",
+  "description": "Henry's Heating & Air Conditioning in Louisville, KY. Rated 4.9 from 65 Google reviews. Open 24 hours. Call or text 502-231-4346.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
